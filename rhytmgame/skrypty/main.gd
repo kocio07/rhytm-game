@@ -7,8 +7,8 @@ extends Node2D
 @export var miss_window: float = 0.22
 
 @export_group("Tory")
-## odległość między ŚRODKAMI sąsiednich torów 
-@export var lane_spacing: float = 155.4
+## szerokosc torów
+@export var lane_spacing: float = 200.0
 ## szerokość kafelka
 @export var tile_width: float = 150.0
 ## automatyczne zmniejszanie w razie potrzeby
