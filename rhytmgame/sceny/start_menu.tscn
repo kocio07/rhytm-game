@@ -1,5 +1,14 @@
 [gd_scene format=3 uid="uid://nq84hn7hq1t1"]
 
+[ext_resource type="FontFile" uid="uid://ci4lbd7bl1k5v" path="res://augiepixel.ttf" id="1_bnp45"]
+[ext_resource type="Script" uid="uid://bkcq0i4xr626f" path="res://skrypty/button.gd" id="2_ck0ex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cdak"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Start menu" type="Control" unique_id=305155829]
 layout_mode = 3
 anchors_preset = 15
@@ -19,8 +28,14 @@ color = Color(0, 0, 0, 1)
 
 [node name="Button" type="Button" parent="." unique_id=308448551]
 layout_mode = 0
-offset_left = 234.0
-offset_top = -312.0
-offset_right = 857.0
-offset_bottom = -210.0
+offset_left = 405.0
+offset_top = 344.0
+offset_right = 852.0
+offset_bottom = 446.0
+theme_override_fonts/font = ExtResource("1_bnp45")
+theme_override_font_sizes/font_size = 67
+theme_override_styles/normal = SubResource("StyleBoxFlat_0cdak")
 text = "start"
+script = ExtResource("2_ck0ex")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

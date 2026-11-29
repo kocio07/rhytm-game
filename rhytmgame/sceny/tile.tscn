@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://8xu18pup7qjw" path="res://skrypty/tile.gd" id="1_t6v6y"]
 
+[sub_resource type="Theme" id="Theme_0cdak"]
+
 [node name="Tile" type="Node2D" unique_id=774476516]
 rotation = -3.137102
 script = ExtResource("1_t6v6y")
@@ -11,4 +13,6 @@ offset_left = -13.0
 offset_top = -21.0
 offset_right = 13.0
 offset_bottom = 19.0
+rotation = -0.0044821273
+theme = SubResource("Theme_0cdak")
 color = Color(0, 0, 0, 1)
