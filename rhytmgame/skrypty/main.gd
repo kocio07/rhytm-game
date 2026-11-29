@@ -6,14 +6,35 @@ extends Node2D
 @export var hit_window: float = 0.16
 @export var miss_window: float = 0.22
 
+@export_group("Tory")
+## odległość między ŚRODKAMI sąsiednich torów 
+@export var lane_spacing: float = 155.4
+## szerokość pojedynczego toru czyli tło błysk i separatory 
+@export var lane_width: float = 150.0
+## szerokość kafelka
+@export var tile_width: float = 150.0
+## automatyczne zmniejszanie w razie potrzeby
+@export var auto_fit_to_screen: bool = true
+@export var lane_color: Color = Color(0.33, 0.21, 0.571, 1.0)
+@export var separator_color: Color = Color.WHITE
+@export var separator_width: float = 4.0
+
+@export_group("Efekty")
+## im większa liczba tym mniejszy błysk
+@export var flash_speed: float = 5.0
+## siła błysku 0 albo 1
+@export_range(0.0, 1.0) var flash_alpha: float = 0.25
+@export var flash_color: Color = Color.WHITE
+
 @export_group("Nagrywanie chartu")
 @export var record_mode: bool = false
 @export var record_pitch_scale: float = 0.75
 @export var snap_step: float = 0.25 # 0.25 = szesnastka 0.5 = osemka 0.0 = bez przyciągania
 @export var chart_path: String = "res://charts/unity.json"
 
-const LANE_COUNT := 4
-const LANE_KEYS := ["lane0", "lane1", "lane2", "lane3"]
+const LANE_COUNT = 4
+const LANE_KEYS = ["lane0", "lane1", "lane2", "lane3"]
+const TILE_SCRIPT_MARGIN := 8.0
 
 @onready var music_player: AudioStreamPlayer = $MusicPlayer
 @onready var hit_lane: Marker2D = $HitLane
@@ -25,19 +46,17 @@ var recorded_notes: Array = []
 var next_spawn_index: int = 0
 var active_tiles: Array = []
 var lane_centers: Array[float] = []
-var lane_width: float = 200.0 # szerokosc torow
-var lane_spacing: float = 200.0  #odleglosc miedzy torami jakby
-var tile_width: float = 100.0 #szerokosc kafelka
+
+# wartości torów używane w grze
+var _spacing: float = 200.0
+var _lane_w: float = 190.0
+var _tile_w: float = 100.0
 
 var score: int = 0
 var combo: int = 0
 var song_started: bool = false
 
-#effects
-
 var flash: Array[float] = [0.0, 0.0, 0.0, 0.0]
-const FLASH_SPEED = 5.0   # wieksza liczba = krotszy blysk
-const FLASH_ALPHA = 0.25  # sila blysku (0-1)
 
 func _ready() -> void:
 	_setup_lanes()
@@ -55,14 +74,26 @@ func _ready() -> void:
 	song_started = true
 
 func _setup_lanes() -> void:
-	var viewport_width = get_viewport_rect().size.x
-	lane_width = lane_spacing
-	var total_width = lane_spacing * (LANE_COUNT - 1)
-	var start_x = (viewport_width - total_width) / 2.0 
+	var viewport_width := get_viewport_rect().size.x
+
+	_spacing = lane_spacing
+	_lane_w = lane_width
+	_tile_w = tile_width
+
+	# całkowita szerokość czyli odległości między skrajnymi środkami + szerokość jednego toru
+	var total_width := _spacing * (LANE_COUNT - 1) + _lane_w
+	if auto_fit_to_screen and total_width > viewport_width:
+		var k := viewport_width / total_width
+		_spacing *= k
+		_lane_w *= k
+		_tile_w *= k
+		total_width = viewport_width
+
+	var start_x := (viewport_width - total_width) / 2.0 + _lane_w / 2.0
 
 	lane_centers.clear()
 	for i in range(LANE_COUNT):
-		lane_centers.append(start_x + i * lane_spacing)
+		lane_centers.append(start_x + i * _spacing)
 
 func _load_existing_chart_if_present() -> void:
 	if FileAccess.file_exists(chart_path):
@@ -113,13 +144,13 @@ func _get_song_time() -> float:
 func _process(delta: float) -> void:
 	# wygaszanie blysku torow + odswiezenie rysowania
 	for i in range(LANE_COUNT):
-		flash[i] = max(0.0, flash[i] - delta * FLASH_SPEED)
+		flash[i] = max(0.0, flash[i] - delta * flash_speed)
 	queue_redraw()
 
 	if not song_started:
 		return
 
-	var song_time := _get_song_time()
+	var song_time = _get_song_time()
 
 	if record_mode:
 		for tile in active_tiles:
@@ -166,11 +197,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			flash[lane_idx] = 1.0
 			_try_hit_lane(lane_idx, song_time)
 
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var clicked_lane := _get_lane_from_x(event.position.x)
-		if clicked_lane != -1:
-			flash[clicked_lane] = 1.0
-			_try_hit_lane(clicked_lane, song_time)
 
 func _record_note(lane: int, song_time: float) -> void:
 	var beat_duration = 60.0 / bpm
@@ -200,17 +226,11 @@ func _save_recorded_chart() -> void:
 		file.close()
 		_update_ui("saved (%d notes) -> %s" % [recorded_notes.size(), chart_path])
 
-func _get_lane_from_x(x_pos: float) -> int:
-	for i in range(LANE_COUNT):
-		var half_w := lane_width / 2.0
-		if abs(x_pos - lane_centers[i]) <= half_w:
-			return i
-	return -1
 
 func _spawn_tile(lane: int, target_time: float) -> void:
 	var tile = tile_scene.instantiate()
 	notes_container.add_child(tile)
-	tile.setup(lane, target_time, lane_centers[lane], hit_lane.position.y, approach_time, tile_width + 8.0)
+	tile.setup(lane, target_time, lane_centers[lane], hit_lane.position.y, approach_time, _tile_w + TILE_SCRIPT_MARGIN)
 	active_tiles.append(tile)
 
 func _try_hit_lane(lane: int, song_time: float) -> void:
@@ -232,7 +252,7 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 		score += points * max(1, int(combo / 10.0) + 1)
 		_update_ui("perfect!" if best_diff <= 0.05 else "good")
 		active_tiles.erase(best_tile)
-		
+
 
 func _register_miss(tile) -> void:
 	combo = 0
@@ -242,17 +262,18 @@ func _register_miss(tile) -> void:
 func _update_ui(judgement: String) -> void:
 	score_label.text = "%s | score: %d | combo: x%d" % [judgement, score, combo]
 
- #drawing lines to seperate lanes
+# rysowanie torów
 func _draw() -> void:
-	var h = get_viewport_rect().size.y
-	var left = lane_centers[0] - lane_spacing / 2.0
-	# tlo torów
+	var h := get_viewport_rect().size.y
 	for i in range(LANE_COUNT):
-		draw_rect(Rect2(left + i * lane_spacing, 0, lane_spacing, h), Color(0.33, 0.21, 0.571, 1.0))
-	# blysk po nacisnieciu klawisza
-	for i in range(LANE_COUNT):
+		var x := lane_centers[i] - _lane_w / 2.0
+		# tło toru
+		draw_rect(Rect2(x, 0, _lane_w, h), lane_color)
+		# błysk po naciśnięciu klawisza
 		if flash[i] > 0.0:
-			draw_rect(Rect2(left + i * lane_spacing, 0, lane_spacing, h), Color(1, 1, 1, flash[i] * FLASH_ALPHA))
-	# separatory 
-	for i in range(LANE_COUNT + 1):
-		draw_rect(Rect2(left + i * lane_spacing - 2.0, 0, 4.0, h), Color.WHITE)
+			var c := flash_color
+			c.a = flash[i] * flash_alpha
+			draw_rect(Rect2(x, 0, _lane_w, h), c)
+		# separatory po obu stronach toru
+		draw_rect(Rect2(x - separator_width / 2.0, 0, separator_width, h), separator_color)
+		draw_rect(Rect2(x + _lane_w - separator_width / 2.0, 0, separator_width, h), separator_color)
