@@ -3,10 +3,24 @@
 [ext_resource type="Script" uid="uid://cvvd168xxrhnf" path="res://skrypty/main.gd" id="1_8gesx"]
 [ext_resource type="AudioStream" uid="uid://dryj4wyi7bf46" path="res://muzyczki/TheFatRat - Unity.mp3" id="1_b4mbv"]
 [ext_resource type="PackedScene" uid="uid://vqbivxrhj0qj" path="res://sceny/tile.tscn" id="1_mh27j"]
+[ext_resource type="Shader" uid="uid://da4n8h82i57jk" path="res://shaders/CRT.gdshader" id="4_yvbnq"]
 
 [sub_resource type="Environment" id="Environment_01kva"]
 background_mode = 3
 glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ybg1e"]
+shader = ExtResource("4_yvbnq")
+shader_parameter/glow_strength = 1.6
+shader_parameter/glow_threshold = 0.55
+shader_parameter/glow_radius = 4.0
+shader_parameter/scanline_count = 270.0
+shader_parameter/scanline_strength = 0.25
+shader_parameter/aberration = 0.0012
+shader_parameter/vignette_strength = 0.35
+shader_parameter/flicker = 0.012
+shader_parameter/roll_strength = 0.03
+shader_parameter/roll_speed = 0.12
 
 [node name="Main" type="Node2D" unique_id=1461893033]
 script = ExtResource("1_8gesx")
@@ -40,3 +54,15 @@ color = Color(0, 0, 0, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1027438299]
 environment = SubResource("Environment_01kva")
+
+[node name="crt" type="CanvasLayer" parent="." unique_id=479530175]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="crt" unique_id=1147905052]
+material = SubResource("ShaderMaterial_ybg1e")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
