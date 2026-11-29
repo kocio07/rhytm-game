@@ -15,4 +15,4 @@ offset_right = 13.0
 offset_bottom = 57.709732
 rotation = -0.0044821273
 theme = SubResource("Theme_0cdak")
-color = Color(0, 0, 0, 1)
+color = Color(0.9289779, 2.8397142e-05, 0.65664214, 1)

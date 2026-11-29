@@ -13,7 +13,7 @@ extends Node2D
 @export var tile_width: float = 125.0
 ## automatyczne zmniejszanie w razie potrzeby
 @export var auto_fit_to_screen: bool = true
-@export var lane_color: Color = Color(0.33, 0.21, 0.571, 1.0)
+@export var lane_color: Color = Color(0.0, 0.0, 0.0, 1.0)
 @export var separator_color: Color = Color.WHITE
 @export var separator_width: float = 4.0
 

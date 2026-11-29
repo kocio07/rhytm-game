@@ -18,9 +18,9 @@ stream = ExtResource("1_b4mbv")
 position = Vector2(643, 616)
 
 [node name="ColorRect" type="ColorRect" parent="HitLane" unique_id=425184009]
-offset_left = -643.0
+offset_left = -264.0
 offset_top = 33.0
-offset_right = 637.0
+offset_right = 256.0
 offset_bottom = 47.0
 
 [node name="NotesContainer" type="Node2D" parent="." unique_id=1928295254]
@@ -30,3 +30,9 @@ offset_bottom = 47.0
 [node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=908717537]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="tlo" type="ColorRect" parent="." unique_id=1173393117]
+z_index = -1
+offset_right = 1281.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
