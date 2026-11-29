@@ -14,7 +14,7 @@ extends Node2D
 ## automatyczne zmniejszanie w razie potrzeby
 @export var auto_fit_to_screen: bool = true
 @export var lane_color: Color = Color(0.0, 0.0, 0.0, 1.0)
-@export var separator_color: Color = Color.WHITE
+@export var separator_color: Color = Color("#FF2BD6")
 @export var separator_width: float = 4.0
 
 @export_group("Efekty")
@@ -256,19 +256,19 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 		active_tiles.erase(best_tile)
 
 		var label_text = "BAD"
-		var color = Color(255, 207, 0)
+		var color = Color("#FF7A00")
 		var points = 50
 		if best_diff <= 0.05:
 			label_text = "PERFECT"
-			color = Color(0.0, 224.0, 186.0)
+			color = Color("#FFF700")
 			points = 300
 		elif best_diff <= 0.09:
 			label_text = "GREAT"
-			color = Color(0.4, 1.0, 0.4)
+			color = Color("#39FF14")
 			points = 200
 		elif best_diff <= 0.13:
 			label_text = "GOOD"
-			color = Color(105.475, 0.0, 162.819, 1.0)
+			color = Color("#2D9BFF")
 			points = 100
 
 		if label_text == "BAD":
@@ -283,7 +283,7 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 
 func _register_miss(tile) -> void:
 	combo = 0
-	hud.show_grades("MISS", Color(1.0, 0.25, 0.3))
+	hud.show_grades("MISS", Color("#FF1744"))
 	hud.show_combo(combo)
 	tile.queue_free()
 

@@ -22,6 +22,7 @@ offset_left = -264.0
 offset_top = 33.0
 offset_right = 256.0
 offset_bottom = 47.0
+color = Color(1, 0.16862746, 0.8392157, 1)
 
 [node name="NotesContainer" type="Node2D" parent="." unique_id=1928295254]
 
