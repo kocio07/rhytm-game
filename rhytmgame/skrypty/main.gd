@@ -9,8 +9,6 @@ extends Node2D
 @export_group("Tory")
 ## odległość między ŚRODKAMI sąsiednich torów 
 @export var lane_spacing: float = 155.4
-## szerokość pojedynczego toru czyli tło błysk i separatory 
-@export var lane_width: float = 150.0
 ## szerokość kafelka
 @export var tile_width: float = 150.0
 ## automatyczne zmniejszanie w razie potrzeby
@@ -77,7 +75,7 @@ func _setup_lanes() -> void:
 	var viewport_width := get_viewport_rect().size.x
 
 	_spacing = lane_spacing
-	_lane_w = lane_width
+	_lane_w = _spacing
 	_tile_w = tile_width
 
 	# całkowita szerokość czyli odległości między skrajnymi środkami + szerokość jednego toru
