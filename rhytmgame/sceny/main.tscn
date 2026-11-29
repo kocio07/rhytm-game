@@ -27,10 +27,6 @@ offset_bottom = 47.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1412352843]
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=908717537]
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="tlo" type="ColorRect" parent="." unique_id=1173393117]
 z_index = -1
 offset_right = 1281.0

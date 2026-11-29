@@ -37,7 +37,7 @@ const TILE_SCRIPT_MARGIN := 8.0
 @onready var music_player: AudioStreamPlayer = $MusicPlayer
 @onready var hit_lane: Marker2D = $HitLane
 @onready var notes_container: Node2D = $NotesContainer
-@onready var score_label: Label = $CanvasLayer/ScoreLabel
+
 
 var chart_notes: Array = []
 var recorded_notes: Array = []
@@ -56,20 +56,28 @@ var song_started: bool = false
 
 var flash: Array[float] = [0.0, 0.0, 0.0, 0.0]
 
+const GradesHud = preload("res://skrypty/grades.gd")
+var hud: Control
+
 func _ready() -> void:
 	_setup_lanes()
+	_setup_hud()
 	queue_redraw()
 	if record_mode:
 		_load_existing_chart_if_present()
 		music_player.pitch_scale = record_pitch_scale
-		_update_ui("REC: click keys, space = save")
 	else:
 		_load_chart()
 		music_player.pitch_scale = 1.0
-		_update_ui("start")
+
 
 	music_player.play()
 	song_started = true
+
+func _setup_hud() -> void:
+	hud = GradesHud.new()
+	$CanvasLayer.add_child(hud)
+	hud.setup(lane_centers[0] - _lane_w / 2.0, get_viewport_rect().size.y * 0.35)
 
 func _setup_lanes() -> void:
 	var viewport_width := get_viewport_rect().size.x
@@ -207,7 +215,7 @@ func _record_note(lane: int, song_time: float) -> void:
 	})
 	var target_seconds = final_beat * beat_duration
 	_spawn_tile(lane, target_seconds)
-	_update_ui("REC | Nut: %d | Beat: %.2f" % [recorded_notes.size(), final_beat])
+
 
 func _save_recorded_chart() -> void:
 	var dir_global := ProjectSettings.globalize_path(chart_path.get_base_dir())
@@ -222,7 +230,7 @@ func _save_recorded_chart() -> void:
 	if file:
 		file.store_string(JSON.stringify(payload, "\t"))
 		file.close()
-		_update_ui("saved (%d notes) -> %s" % [recorded_notes.size(), chart_path])
+
 
 
 func _spawn_tile(lane: int, target_time: float) -> void:
@@ -245,20 +253,41 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 
 	if best_tile != null:
 		best_tile.play_hit()
-		combo += 1
-		var points := 300 if best_diff <= 0.05 else 100
-		score += points * max(1, int(combo / 10.0) + 1)
-		_update_ui("perfect!" if best_diff <= 0.05 else "good")
 		active_tiles.erase(best_tile)
+
+		var label_text = "BAD"
+		var color = Color(255, 207, 0)
+		var points = 50
+		if best_diff <= 0.05:
+			label_text = "PERFECT"
+			color = Color(0.0, 224.0, 186.0)
+			points = 300
+		elif best_diff <= 0.09:
+			label_text = "GREAT"
+			color = Color(0.4, 1.0, 0.4)
+			points = 200
+		elif best_diff <= 0.13:
+			label_text = "GOOD"
+			color = Color(105.475, 0.0, 162.819, 1.0)
+			points = 100
+
+		if label_text == "BAD":
+			combo = 0
+		else:
+			combo += 1
+		score += points * max(1, int(combo / 10.0) + 1)
+
+		hud.show_grades(label_text, color)
+		hud.show_combo(combo)
 
 
 func _register_miss(tile) -> void:
 	combo = 0
-	_update_ui("miss")
+	hud.show_grades("MISS", Color(1.0, 0.25, 0.3))
+	hud.show_combo(combo)
 	tile.queue_free()
 
-func _update_ui(judgement: String) -> void:
-	score_label.text = "%s | score: %d | combo: x%d" % [judgement, score, combo]
+
 
 # rysowanie torów
 func _draw() -> void:
@@ -270,7 +299,7 @@ func _draw() -> void:
 		# błysk po naciśnięciu klawisza
 		if flash[i] > 0.0:
 			var c := flash_color
-			c.a = flash[i] * flash_alpha
+			c.a = flash_alpha * flash[i]
 			draw_rect(Rect2(x, 0, _lane_w, h), c)
 		# separatory po obu stronach toru
 		draw_rect(Rect2(x - separator_width / 2.0, 0, separator_width, h), separator_color)
