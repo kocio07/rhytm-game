@@ -8,9 +8,9 @@ extends Node2D
 
 @export_group("Tory")
 ## szerokosc torów
-@export var lane_spacing: float = 200.0
+@export var lane_spacing: float = 130.0
 ## szerokość kafelka
-@export var tile_width: float = 150.0
+@export var tile_width: float = 125.0
 ## automatyczne zmniejszanie w razie potrzeby
 @export var auto_fit_to_screen: bool = true
 @export var lane_color: Color = Color(0.33, 0.21, 0.571, 1.0)
