@@ -1,11 +1,9 @@
-extends Node
+class_name SongData
+extends Resource
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+@export var title: String = "new sonf"
+@export var artist: String = ""
+@export var cover: Texture2D
+@export var music: AudioStream
+@export var bpm: float = 120.0
+@export var chart_path: String = "res://charts/new_song.json"
