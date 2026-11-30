@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://btvuu0g354ry6"]
 
 [ext_resource type="Script" uid="uid://dvumsxpu6iot8" path="res://skrypty/song_select.gd" id="1_f447p"]
+[ext_resource type="Script" uid="uid://ductvycoctna6" path="res://skrypty/song_data.gd" id="2_ratnw"]
+[ext_resource type="Resource" uid="uid://ewlmhd8eo00y" path="res://charts/mewmew.tres" id="3_uurrk"]
 
 [node name="Control" type="Control" unique_id=1696641486]
 layout_mode = 3
@@ -10,3 +12,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f447p")
+songs = Array[ExtResource("2_ratnw")]([ExtResource("3_uurrk")])
