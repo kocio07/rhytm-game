@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://be0nxbpoqo2u5"]
 
 [ext_resource type="Script" uid="uid://cvvd168xxrhnf" path="res://skrypty/main.gd" id="1_8gesx"]
-[ext_resource type="AudioStream" uid="uid://dryj4wyi7bf46" path="res://muzyczki/TheFatRat - Unity.mp3" id="1_b4mbv"]
 [ext_resource type="PackedScene" uid="uid://vqbivxrhj0qj" path="res://sceny/tile.tscn" id="1_mh27j"]
+[ext_resource type="AudioStream" uid="uid://crmfwmicta5e1" path="res://muzyczki/Ash Astral - relentless future (feat. EZGi).mp3" id="3_yvbnq"]
 [ext_resource type="Shader" uid="uid://da4n8h82i57jk" path="res://shaders/CRT.gdshader" id="4_yvbnq"]
 
 [sub_resource type="Environment" id="Environment_01kva"]
@@ -30,7 +30,7 @@ tile_scene = ExtResource("1_mh27j")
 position = Vector2(640, 360)
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1967065900]
-stream = ExtResource("1_b4mbv")
+stream = ExtResource("3_yvbnq")
 
 [node name="HitLane" type="Marker2D" parent="." unique_id=1112532239]
 position = Vector2(643, 616)

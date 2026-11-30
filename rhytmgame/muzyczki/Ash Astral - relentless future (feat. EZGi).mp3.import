@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://crmfwmicta5e1"
+path="res://.godot/imported/Ash Astral - relentless future (feat. EZGi).mp3-2231d3d227903226818fa84e7cc5eee5.mp3str"
+
+[deps]
+
+source_file="res://muzyczki/Ash Astral - relentless future (feat. EZGi).mp3"
+dest_files=["res://.godot/imported/Ash Astral - relentless future (feat. EZGi).mp3-2231d3d227903226818fa84e7cc5eee5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

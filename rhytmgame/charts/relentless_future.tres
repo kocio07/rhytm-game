@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://bo0ue2qnogk7h"]
+
+[ext_resource type="Script" uid="uid://ductvycoctna6" path="res://skrypty/song_data.gd" id="1_706vm"]
+[ext_resource type="Texture2D" uid="uid://c7eie78xc4r46" path="res://covers/relentlessfuture.jpg" id="1_lirde"]
+[ext_resource type="AudioStream" uid="uid://crmfwmicta5e1" path="res://muzyczki/Ash Astral - relentless future (feat. EZGi).mp3" id="2_3rlkg"]
+
+[resource]
+script = ExtResource("1_706vm")
+title = "relentless future"
+artist = "Ash Astral "
+cover = ExtResource("1_lirde")
+music = ExtResource("2_3rlkg")
+chart_path = "res://charts/future.json"
+metadata/_custom_type_script = "uid://ductvycoctna6"
