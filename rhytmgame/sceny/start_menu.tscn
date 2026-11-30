@@ -2,12 +2,26 @@
 
 [ext_resource type="FontFile" uid="uid://ci4lbd7bl1k5v" path="res://augiepixel.ttf" id="1_bnp45"]
 [ext_resource type="Script" uid="uid://bkcq0i4xr626f" path="res://skrypty/button.gd" id="2_ck0ex"]
+[ext_resource type="Shader" uid="uid://da4n8h82i57jk" path="res://shaders/CRT.gdshader" id="3_ml7o4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cdak"]
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3k14e"]
+shader = ExtResource("3_ml7o4")
+shader_parameter/glow_strength = 1.6
+shader_parameter/glow_threshold = 0.55
+shader_parameter/glow_radius = 4.0
+shader_parameter/scanline_count = 270.0
+shader_parameter/scanline_strength = 0.25
+shader_parameter/aberration = 0.0012
+shader_parameter/vignette_strength = 0.35
+shader_parameter/flicker = 0.012
+shader_parameter/roll_strength = 0.03
+shader_parameter/roll_speed = 0.12
 
 [node name="Start menu" type="Control" unique_id=305155829]
 layout_mode = 3
@@ -37,5 +51,17 @@ theme_override_font_sizes/font_size = 67
 theme_override_styles/normal = SubResource("StyleBoxFlat_0cdak")
 text = "start"
 script = ExtResource("2_ck0ex")
+
+[node name="crt" type="CanvasLayer" parent="." unique_id=1976410971]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="crt" unique_id=237620602]
+material = SubResource("ShaderMaterial_3k14e")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
