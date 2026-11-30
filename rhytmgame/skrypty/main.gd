@@ -60,6 +60,7 @@ const GradesHud = preload("res://skrypty/grades.gd")
 var hud: Control
 
 func _ready() -> void:
+	_apply_selected_song()
 	_setup_lanes()
 	_setup_hud()
 	queue_redraw()
@@ -185,6 +186,10 @@ func _process(delta: float) -> void:
 			active_tiles.remove_at(i)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file(GameState.SELECT_SCENE)
+		return
+	
 	var song_time = _get_song_time()
 
 	if record_mode:
@@ -304,3 +309,17 @@ func _draw() -> void:
 		# separatory po obu stronach toru
 		draw_rect(Rect2(x - separator_width / 2.0, 0, separator_width, h), separator_color)
 		draw_rect(Rect2(x + _lane_w - separator_width / 2.0, 0, separator_width, h), separator_color)
+		
+		
+		
+		
+		
+func _apply_selected_song() -> void:
+		var song = GameState.current_song
+		if song == null:
+			return   # scena uruchomiona bezpośrednio tzn zostają wartości z inspektora
+			bpm = song.bpm
+			chart_path = song.chart_path
+			record_mode = GameState.record_mode
+		if song.music != null:
+			music_player.stream = song.music

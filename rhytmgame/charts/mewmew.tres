@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://ewlmhd8eo00y"]
+
+[ext_resource type="Script" uid="uid://ductvycoctna6" path="res://skrypty/song_data.gd" id="1_m4yvc"]
+
+[resource]
+script = ExtResource("1_m4yvc")
+metadata/_custom_type_script = "uid://ductvycoctna6"
