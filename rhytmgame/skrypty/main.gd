@@ -47,6 +47,7 @@ const TILE_SCRIPT_MARGIN := 8.0
 @onready var hit_lane: Marker2D = $HitLane
 @onready var notes_container: Node2D = $NotesContainer
 
+@export var score_pulse_strength: float = 0.12
 
 var chart_notes: Array = []
 var recorded_notes: Array = []
@@ -187,6 +188,7 @@ func _process(delta: float) -> void:
 		return
 
 	var song_time = _get_song_time()
+	_pulse_score_label(song_time)
 
 	if record_mode:
 		for tile in active_tiles:
@@ -363,3 +365,17 @@ func _apply_selected_song() -> void:
 	record_mode = GameState.record_mode
 	if song.music != null:
 		music_player.stream = song.music
+
+
+
+# pulsowanie punktow w rytm, muzyki
+func _pulse_score_label(song_time: float) -> void:
+	var kick = 0.0
+	if music_player.playing:
+		var beat_duration = 60.0 /bpm
+		var phase = fmod(song_time, beat_duration) / ebat_duration
+		kick = pow(1.0 - phase, 3.0)
+	score_label.pivot_offset = score_label.size / 2.0
+	score_label.scale = Vector2.ONE * (1.0 + score_pulse_strength * kick)
+	score_label.label_settings.shadow_color = Color(score_color, 0.4 + 0.5 * kick)
+	
