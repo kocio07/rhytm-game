@@ -17,6 +17,15 @@ extends Node2D
 @export var separator_color: Color = Color("#FF2BD6")
 @export var separator_width: float = 4.0
 
+@export_group("Punkty")
+## ile punktów za każde trafienie (przed mnożnikiem)
+@export var points_per_hit: int = 100
+## co ile combo mnożnik rośnie o 1 (10 = x2 przy 10 combo, x3 przy 20 itd.)
+@export var combo_step: int = 10
+## maksymalny mnożnik (0 = bez limitu)
+@export var max_multiplier: int = 5
+@export var score_color: Color = Color("#00F0FF")
+
 @export_group("Efekty")
 ## im większa liczba tym mniejszy błysk
 @export var flash_speed: float = 5.0
@@ -58,6 +67,7 @@ var flash: Array[float] = [0.0, 0.0, 0.0, 0.0]
 
 const GradesHud = preload("res://skrypty/grades.gd")
 var hud: Control
+var score_label: Label
 
 func _ready() -> void:
 	_apply_selected_song()
@@ -80,8 +90,27 @@ func _setup_hud() -> void:
 	$CanvasLayer.add_child(hud)
 	hud.setup(lane_centers[0] - _lane_w / 2.0, get_viewport_rect().size.y * 0.35)
 
+	# napis z punktami w prawym pasku 
+	var screen = get_viewport_rect().size
+	var right_edge = lane_centers[LANE_COUNT - 1] + _lane_w / 2.0
+	var panel_w = screen.x - right_edge
+
+	score_label = Label.new()
+	var s = LabelSettings.new()
+	s.font_size = 40
+	s.font_color = score_color
+	s.shadow_size = 10
+	s.shadow_color = Color(score_color, 0.7)
+	s.shadow_offset = Vector2.ZERO
+	score_label.label_settings = s
+	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	score_label.custom_minimum_size = Vector2(panel_w, 0.0)
+	score_label.position = Vector2(right_edge, screen.y * 0.35)
+	$CanvasLayer.add_child(score_label)
+	_update_score_label()
+
 func _setup_lanes() -> void:
-	var viewport_width := get_viewport_rect().size.x
+	var viewport_width = get_viewport_rect().size.x
 
 	_spacing = lane_spacing
 	_lane_w = _spacing
@@ -90,13 +119,13 @@ func _setup_lanes() -> void:
 	# całkowita szerokość czyli odległości między skrajnymi środkami + szerokość jednego toru
 	var total_width := _spacing * (LANE_COUNT - 1) + _lane_w
 	if auto_fit_to_screen and total_width > viewport_width:
-		var k := viewport_width / total_width
+		var k = viewport_width / total_width
 		_spacing *= k
 		_lane_w *= k
 		_tile_w *= k
 		total_width = viewport_width
 
-	var start_x := (viewport_width - total_width) / 2.0 + _lane_w / 2.0
+	var start_x = (viewport_width - total_width) / 2.0 + _lane_w / 2.0
 
 	lane_centers.clear()
 	for i in range(LANE_COUNT):
@@ -111,7 +140,7 @@ func _load_existing_chart_if_present() -> void:
 				recorded_notes = parsed["notes"].duplicate(true)
 
 func _load_chart() -> void:
-	var beat_duration := 60.0 / bpm
+	var beat_duration = 60.0 / bpm
 	chart_notes.clear()
 
 	if FileAccess.file_exists(chart_path):
@@ -127,7 +156,7 @@ func _load_chart() -> void:
 						})
 
 	if chart_notes.is_empty():
-		var fallback_beats := [
+		var fallback_beats = [
 			{"beat": 2.0, "lane": 0},
 			{"beat": 2.5, "lane": 1},
 			{"beat": 3.0, "lane": 2},
@@ -187,7 +216,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		get_tree().change_scene_to_file(GameState.SELECT_SCENE)
+		get_tree().change_scene_to_file(GameState.select_scene)
 		return
 	
 	var song_time = _get_song_time()
@@ -262,25 +291,25 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 
 		var label_text = "BAD"
 		var color = Color("#FF7A00")
-		var points = 50
 		if best_diff <= 0.05:
 			label_text = "PERFECT"
 			color = Color("#FFF700")
-			points = 300
 		elif best_diff <= 0.09:
 			label_text = "GREAT"
 			color = Color("#39FF14")
-			points = 200
 		elif best_diff <= 0.13:
 			label_text = "GOOD"
 			color = Color("#2D9BFF")
-			points = 100
 
+		# bad przeywa combo
 		if label_text == "BAD":
 			combo = 0
 		else:
 			combo += 1
-		score += points * max(1, int(combo / 10.0) + 1)
+
+		# każde trafienie daje points_per_hit razy mnożnik z combo
+		score += points_per_hit * _get_multiplier()
+		_update_score_label()
 
 		hud.show_grades(label_text, color)
 		hud.show_combo(combo)
@@ -288,10 +317,21 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 
 func _register_miss(tile) -> void:
 	combo = 0
+	_update_score_label()
 	hud.show_grades("MISS", Color("#FF1744"))
 	hud.show_combo(combo)
 	tile.queue_free()
 
+
+# mnożnik punktów 1x na start za kadze 10 kolejne x
+func _get_multiplier() -> int:
+	var m := 1 + int(combo / float(max(1, combo_step)))
+	if max_multiplier > 0:
+		m = min(m, max_multiplier)
+	return m
+
+func _update_score_label() -> void:
+	score_label.text = "SCORE\n%d\nx%d" % [score, _get_multiplier()]
 
 
 # rysowanie torów
@@ -309,17 +349,17 @@ func _draw() -> void:
 		# separatory po obu stronach toru
 		draw_rect(Rect2(x - separator_width / 2.0, 0, separator_width, h), separator_color)
 		draw_rect(Rect2(x + _lane_w - separator_width / 2.0, 0, separator_width, h), separator_color)
-		
-		
-		
-		
-		
+
+
+
+
+
 func _apply_selected_song() -> void:
-		var song = GameState.current_song
-		if song == null:
-			return   # scena uruchomiona bezpośrednio tzn zostają wartości z inspektora
-		bpm = song.bpm
-		chart_path = song.chart_path
-		record_mode = GameState.record_mode
-		if song.music != null:
-			music_player.stream = song.music
+	var song = GameState.current_song
+	if song == null:
+		return   # scena uruchomiona bezpośrednio tzn zostają wartości z inspektora
+	bpm = song.bpm
+	chart_path = song.chart_path
+	record_mode = GameState.record_mode
+	if song.music != null:
+		music_player.stream = song.music
