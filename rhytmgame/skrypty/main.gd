@@ -25,6 +25,8 @@ extends Node2D
 ## maksymalny mnożnik (0 = bez limitu)
 @export var max_multiplier: int = 5
 @export var score_color: Color = Color("#00F0FF")
+## o ile napis z punktami powiększa się przy trafieniu
+@export var score_pop_strength: float = 0.25
 
 @export_group("Efekty")
 ## im większa liczba tym mniejszy błysk
@@ -47,7 +49,6 @@ const TILE_SCRIPT_MARGIN := 8.0
 @onready var hit_lane: Marker2D = $HitLane
 @onready var notes_container: Node2D = $NotesContainer
 
-@export var score_pulse_strength: float = 0.12
 
 var chart_notes: Array = []
 var recorded_notes: Array = []
@@ -69,6 +70,7 @@ var flash: Array[float] = [0.0, 0.0, 0.0, 0.0]
 const GradesHud = preload("res://skrypty/grades.gd")
 var hud: Control
 var score_label: Label
+var score_tween: Tween
 
 func _ready() -> void:
 	_apply_selected_song()
@@ -188,7 +190,6 @@ func _process(delta: float) -> void:
 		return
 
 	var song_time = _get_song_time()
-	_pulse_score_label(song_time)
 
 	if record_mode:
 		for tile in active_tiles:
@@ -312,6 +313,7 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 		# każde trafienie daje points_per_hit razy mnożnik z combo
 		score += points_per_hit * _get_multiplier()
 		_update_score_label()
+		_pop_score_label()
 
 		hud.show_grades(label_text, color)
 		hud.show_combo(combo)
@@ -368,14 +370,13 @@ func _apply_selected_song() -> void:
 
 
 
-# pulsowanie punktow w rytm, muzyki
-func _pulse_score_label(song_time: float) -> void:
-	var kick = 0.0
-	if music_player.playing:
-		var beat_duration = 60.0 /bpm
-		var phase = fmod(song_time, beat_duration) / beat_duration
-		kick = pow(1.0 - phase, 3.0)
+# krótkie podskoczenie napisu z punktami po trafieniu
+func _pop_score_label() -> void:
 	score_label.pivot_offset = score_label.size / 2.0
-	score_label.scale = Vector2.ONE * (1.0 + score_pulse_strength * kick)
-	score_label.label_settings.shadow_color = Color(score_color, 0.4 + 0.5 * kick)
-	
+	if score_tween and score_tween.is_valid():
+		score_tween.kill()
+	score_label.scale = Vector2.ONE * (1.0 + score_pop_strength)
+	score_label.label_settings.shadow_color = Color(score_color, 1.0)
+	score_tween = create_tween().set_parallel(true)
+	score_tween.tween_property(score_label, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	score_tween.tween_property(score_label.label_settings, "shadow_color", Color(score_color, 0.7), 0.25)
