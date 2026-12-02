@@ -25,28 +25,6 @@ shader_parameter/roll_speed = 0.12
 [node name="Main" type="Node2D" unique_id=1461893033]
 script = ExtResource("1_8gesx")
 tile_scene = ExtResource("1_mh27j")
-bpm = null
-approach_time = null
-hit_window = null
-miss_window = null
-lane_spacing = null
-tile_width = null
-auto_fit_to_screen = null
-lane_color = null
-separator_color = null
-separator_width = null
-points_per_hit = null
-combo_step = null
-max_multiplier = null
-score_color = null
-flash_speed = null
-flash_alpha = null
-flash_color = null
-record_mode = null
-record_pitch_scale = null
-snap_step = null
-chart_path = null
-score_pulse_strength = null
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=642165050]
 position = Vector2(640, 360)
