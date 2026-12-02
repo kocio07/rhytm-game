@@ -318,8 +318,8 @@ func _apply_selected_song() -> void:
 		var song = GameState.current_song
 		if song == null:
 			return   # scena uruchomiona bezpośrednio tzn zostają wartości z inspektora
-			bpm = song.bpm
-			chart_path = song.chart_path
-			record_mode = GameState.record_mode
+		bpm = song.bpm
+		chart_path = song.chart_path
+		record_mode = GameState.record_mode
 		if song.music != null:
 			music_player.stream = song.music
