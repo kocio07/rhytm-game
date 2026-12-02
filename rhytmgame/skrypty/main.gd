@@ -373,7 +373,7 @@ func _pulse_score_label(song_time: float) -> void:
 	var kick = 0.0
 	if music_player.playing:
 		var beat_duration = 60.0 /bpm
-		var phase = fmod(song_time, beat_duration) / ebat_duration
+		var phase = fmod(song_time, beat_duration) / beat_duration
 		kick = pow(1.0 - phase, 3.0)
 	score_label.pivot_offset = score_label.size / 2.0
 	score_label.scale = Vector2.ONE * (1.0 + score_pulse_strength * kick)
