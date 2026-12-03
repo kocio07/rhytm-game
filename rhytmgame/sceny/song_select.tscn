@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dvumsxpu6iot8" path="res://skrypty/song_select.gd" id="1_f447p"]
 [ext_resource type="Script" uid="uid://ductvycoctna6" path="res://skrypty/song_data.gd" id="2_ratnw"]
 [ext_resource type="Resource" uid="uid://bo0ue2qnogk7h" path="res://charts/relentless_future.tres" id="3_ratnw"]
+[ext_resource type="Resource" uid="uid://b2tbk7d3i2r4s" path="res://charts/takemeaway.tres" id="4_molvw"]
 [ext_resource type="Shader" uid="uid://da4n8h82i57jk" path="res://shaders/CRT.gdshader" id="4_uurrk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_molvw"]
@@ -26,7 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_f447p")
-songs = Array[ExtResource("2_ratnw")]([ExtResource("3_ratnw")])
+songs = Array[ExtResource("2_ratnw")]([ExtResource("3_ratnw"), ExtResource("4_molvw")])
 
 [node name="crt" type="CanvasLayer" parent="." unique_id=1842433325]
 layer = 100

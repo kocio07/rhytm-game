@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkhdulqniasx6"
+path="res://.godot/imported/Ash Astral - Take Me Away - Nothing Left - 02 Nothing Left.mp3-9fa4eb5200276786c2427c9644c7f3c3.mp3str"
+
+[deps]
+
+source_file="res://muzyczki/Ash Astral - Take Me Away - Nothing Left - 02 Nothing Left.mp3"
+dest_files=["res://.godot/imported/Ash Astral - Take Me Away - Nothing Left - 02 Nothing Left.mp3-9fa4eb5200276786c2427c9644c7f3c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

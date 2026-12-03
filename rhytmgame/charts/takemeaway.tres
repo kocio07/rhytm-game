@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://b2tbk7d3i2r4s"]
+
+[ext_resource type="Texture2D" uid="uid://cem8kov4kcjt7" path="res://covers/cover.png" id="1_nahk1"]
+[ext_resource type="Script" uid="uid://ductvycoctna6" path="res://skrypty/song_data.gd" id="1_y661x"]
+[ext_resource type="AudioStream" uid="uid://dkhdulqniasx6" path="res://muzyczki/Ash Astral - Take Me Away - Nothing Left - 02 Nothing Left.mp3" id="2_vq57d"]
+
+[resource]
+script = ExtResource("1_y661x")
+title = "Take Me Away"
+artist = "Ash Astral"
+cover = ExtResource("1_nahk1")
+music = ExtResource("2_vq57d")
+bpm = 180.0
+chart_path = "res://charts/takemeaway.json"
+metadata/_custom_type_script = "uid://ductvycoctna6"
