@@ -33,14 +33,7 @@ position = Vector2(640, 360)
 stream = ExtResource("3_yvbnq")
 
 [node name="HitLane" type="Marker2D" parent="." unique_id=1112532239]
-position = Vector2(643, 616)
-
-[node name="ColorRect" type="ColorRect" parent="HitLane" unique_id=425184009]
-offset_left = -264.0
-offset_top = 33.0
-offset_right = 256.0
-offset_bottom = 47.0
-color = Color(1, 0.16862746, 0.8392157, 1)
+position = Vector2(642, 655)
 
 [node name="NotesContainer" type="Node2D" parent="." unique_id=1928295254]
 
@@ -63,6 +56,8 @@ material = SubResource("ShaderMaterial_ybg1e")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 3.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

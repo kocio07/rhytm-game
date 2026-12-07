@@ -28,7 +28,17 @@ extends Node2D
 ## o ile napis z punktami powiększa się przy trafieniu
 @export var score_pop_strength: float = 0.25
 
-@export_group("Efekty")
+@export_group("Hit line")
+## kolor linii trafienia w spoczynku
+@export var hit_line_color: Color = Color.WHITE
+## grubość linii w pikselach
+@export var hit_line_height: float = 10.0
+## wysokość poświaty nad linią po trafieniu
+@export var hit_glow_height: float = 140.0
+## im większa liczba tym krótszy błysk linii
+@export var hit_flash_speed: float = 4.0
+
+@export_group("Effects")
 ## im większa liczba tym mniejszy błysk
 @export var flash_speed: float = 5.0
 ## siła błysku 0 albo 1
@@ -66,6 +76,8 @@ var combo: int = 0
 var song_started: bool = false
 
 var flash: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var hit_flash: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var hit_flash_color: Array[Color] = [Color.WHITE, Color.WHITE, Color.WHITE, Color.WHITE]
 
 const GradesHud = preload("res://skrypty/grades.gd")
 var hud: Control
@@ -120,7 +132,7 @@ func _setup_lanes() -> void:
 	_tile_w = tile_width
 
 	# całkowita szerokość czyli odległości między skrajnymi środkami + szerokość jednego toru
-	var total_width := _spacing * (LANE_COUNT - 1) + _lane_w
+	var total_width = _spacing * (LANE_COUNT - 1) + _lane_w
 	if auto_fit_to_screen and total_width > viewport_width:
 		var k = viewport_width / total_width
 		_spacing *= k
@@ -184,6 +196,7 @@ func _process(delta: float) -> void:
 	# wygaszanie blysku torow + odswiezenie rysowania
 	for i in range(LANE_COUNT):
 		flash[i] = max(0.0, flash[i] - delta * flash_speed)
+		hit_flash[i] = max(0.0, hit_flash[i] - delta * hit_flash_speed)
 	queue_redraw()
 
 	if not song_started:
@@ -304,6 +317,10 @@ func _try_hit_lane(lane: int, song_time: float) -> void:
 			label_text = "GOOD"
 			color = Color("#2D9BFF")
 
+		# linia trafienia błyska w kolorze oceny w tym torze
+		hit_flash[lane] = 1.0
+		hit_flash_color[lane] = color
+
 		# bad przeywa combo
 		if label_text == "BAD":
 			combo = 0
@@ -353,6 +370,28 @@ func _draw() -> void:
 		# separatory po obu stronach toru
 		draw_rect(Rect2(x - separator_width / 2.0, 0, separator_width, h), separator_color)
 		draw_rect(Rect2(x + _lane_w - separator_width / 2.0, 0, separator_width, h), separator_color)
+
+	# linia trafienia, błyska w kolorze oceny w torze, w którym trafiłeś
+	var line_y = hit_lane.position.y
+	var line_left = lane_centers[0] - _lane_w / 2.0
+	var strongest = hit_flash.max()
+	var base_th = hit_line_height * (1.0 + 0.4 * strongest)
+	draw_rect(Rect2(line_left, line_y - base_th / 2.0, _lane_w * LANE_COUNT, base_th), hit_line_color)
+	for i in range(LANE_COUNT):
+		var f = hit_flash[i]
+		if f <= 0.0:
+			continue
+		var lx = lane_centers[i] - _lane_w / 2.0
+		var col = hit_flash_color[i]
+		# poświata unosząca się nad linią
+		var gh = hit_glow_height * (0.5 + 0.5 * f)
+		draw_polygon(
+			PackedVector2Array([Vector2(lx, line_y), Vector2(lx + _lane_w, line_y), Vector2(lx + _lane_w, line_y - gh), Vector2(lx, line_y - gh)]),
+			PackedColorArray([Color(col, f * 0.5), Color(col, f * 0.5), Color(col, 0.0), Color(col, 0.0)])
+		)
+		# jaśniejszy, grubszy kawałek linii w kolorze oceny
+		var th = hit_line_height * (1.0 + 1.5 * f)
+		draw_rect(Rect2(lx, line_y - th / 2.0, _lane_w, th), Color(col, f))
 
 
 

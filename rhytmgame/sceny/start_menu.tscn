@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://ci4lbd7bl1k5v" path="res://augiepixel.ttf" id="1_bnp45"]
 [ext_resource type="Script" uid="uid://bkcq0i4xr626f" path="res://skrypty/button.gd" id="2_ck0ex"]
+[ext_resource type="Script" uid="uid://b3m35d0hd01om" path="res://skrypty/settingb.gd" id="3_1muu2"]
 [ext_resource type="Script" uid="uid://b4idrd8rnegfe" path="res://skrypty/quit.gd" id="3_3k14e"]
 [ext_resource type="Shader" uid="uid://da4n8h82i57jk" path="res://shaders/CRT.gdshader" id="3_ml7o4"]
 
@@ -43,22 +44,34 @@ color = Color(0, 0, 0, 1)
 
 [node name="play" type="Button" parent="." unique_id=308448551]
 layout_mode = 0
-offset_left = 405.0
-offset_top = 344.0
-offset_right = 852.0
-offset_bottom = 446.0
+offset_left = 426.0
+offset_top = 252.0
+offset_right = 873.0
+offset_bottom = 354.0
 theme_override_fonts/font = ExtResource("1_bnp45")
 theme_override_font_sizes/font_size = 67
 theme_override_styles/normal = SubResource("StyleBoxFlat_0cdak")
 text = "play"
 script = ExtResource("2_ck0ex")
 
+[node name="setting" type="Button" parent="." unique_id=1311227132]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 389.0
+offset_right = 873.0
+offset_bottom = 491.0
+theme_override_fonts/font = ExtResource("1_bnp45")
+theme_override_font_sizes/font_size = 67
+theme_override_styles/normal = SubResource("StyleBoxFlat_0cdak")
+text = "settings"
+script = ExtResource("3_1muu2")
+
 [node name="quit" type="Button" parent="." unique_id=436068997]
 layout_mode = 0
-offset_left = 405.0
-offset_top = 482.0
-offset_right = 852.0
-offset_bottom = 584.0
+offset_left = 426.0
+offset_top = 524.0
+offset_right = 873.0
+offset_bottom = 626.0
 theme_override_fonts/font = ExtResource("1_bnp45")
 theme_override_font_sizes/font_size = 67
 theme_override_styles/normal = SubResource("StyleBoxFlat_0cdak")
@@ -78,4 +91,5 @@ grow_vertical = 2
 mouse_filter = 2
 
 [connection signal="pressed" from="play" to="play" method="_on_pressed"]
+[connection signal="pressed" from="setting" to="setting" method="_on_pressed"]
 [connection signal="pressed" from="quit" to="quit" method="_on_pressed"]
